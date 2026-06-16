@@ -1,5 +1,11 @@
 const ComponentLibrary = (() => {
 
+    const ANIMATION_DEFAULTS = {
+        animationType: '',
+        animationDuration: 500,
+        animationDelay: 0
+    };
+
     const PARAGRAPH_DEFAULTS = {
         text: '这里是段落文字，点击编辑内容。支持多行文本，可以展示邮件的主要内容。',
         fontSize: 14,
@@ -9,7 +15,8 @@ const ComponentLibrary = (() => {
         paddingTop: 8,
         paddingBottom: 12,
         paddingLeft: 20,
-        paddingRight: 20
+        paddingRight: 20,
+        ...ANIMATION_DEFAULTS
     };
 
     const COMPONENTS = {
@@ -27,7 +34,10 @@ const ComponentLibrary = (() => {
                 paddingTop: 16,
                 paddingBottom: 16,
                 paddingLeft: 20,
-                paddingRight: 20
+                paddingRight: 20,
+                animationType: '',
+                animationDuration: 500,
+                animationDelay: 0
             },
             fields: [
                 { key: 'text', label: '文字内容', type: 'textarea' },
@@ -93,7 +103,10 @@ const ComponentLibrary = (() => {
                 paddingTop: 12,
                 paddingBottom: 12,
                 paddingLeft: 20,
-                paddingRight: 20
+                paddingRight: 20,
+                animationType: '',
+                animationDuration: 500,
+                animationDelay: 0
             },
             fields: [
                 { key: 'src', label: '图片地址', type: 'text' },
@@ -132,7 +145,10 @@ const ComponentLibrary = (() => {
                 paddingTop: 12,
                 paddingBottom: 12,
                 paddingLeft: 20,
-                paddingRight: 20
+                paddingRight: 20,
+                animationType: '',
+                animationDuration: 500,
+                animationDelay: 0
             },
             fields: [
                 { key: 'text', label: '按钮文字', type: 'text' },
@@ -169,7 +185,10 @@ const ComponentLibrary = (() => {
                 paddingTop: 16,
                 paddingBottom: 16,
                 paddingLeft: 20,
-                paddingRight: 20
+                paddingRight: 20,
+                animationType: '',
+                animationDuration: 500,
+                animationDelay: 0
             },
             fields: [
                 { key: 'style', label: '线条样式', type: 'select', options: [
@@ -197,7 +216,10 @@ const ComponentLibrary = (() => {
                 paddingBottom: 12,
                 paddingLeft: 20,
                 paddingRight: 20,
-                children: []
+                children: [],
+                animationType: '',
+                animationDuration: 500,
+                animationDelay: 0
             },
             fields: [
                 { key: 'columns', label: '栏数', type: 'select', options: [

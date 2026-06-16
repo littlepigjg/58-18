@@ -540,6 +540,65 @@ input[type="color"] {
     padding: 2px;
 }
 
+.animation-settings {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px solid #e5e7eb;
+}
+
+.animation-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+}
+
+.animation-settings-header:hover {
+    color: #667eea;
+}
+
+.animation-settings-header .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.animation-settings-header .toggle-icon {
+    font-size: 12px;
+    color: #6b7280;
+    transition: transform 0.2s;
+}
+
+.animation-settings.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.animation-settings-body {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.animation-settings.collapsed .animation-settings-body {
+    display: none;
+}
+
+.animation-hint {
+    font-size: 11px;
+    color: #9ca3af;
+    line-height: 1.5;
+    padding: 8px;
+    background: #f9fafb;
+    border-radius: 4px;
+    border-left: 3px solid #e5e7eb;
+}
+
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;

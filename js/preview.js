@@ -11,7 +11,10 @@ const PreviewRenderer = (() => {
 
     function render(blocks) {
         if (!iframeEl) return;
-        const html = TemplateEngine.renderFullHtml(blocks);
+        const html = TemplateEngine.renderFullHtml(blocks, {
+            includeAnimations: true,
+            scrollTrigger: true
+        });
         const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
         doc.open();
         doc.write(html);

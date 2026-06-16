@@ -598,6 +598,8 @@ const App = (() => {
             }
         });
 
+        html += renderAnimationSettings(block.data);
+
         container.innerHTML = html;
 
         if (info.parentBlockId && info.colId) {
@@ -605,6 +607,8 @@ const App = (() => {
         } else {
             bindFieldEvents(container, block.id, null, null);
         }
+
+        bindAnimationSettingsEvents(container, block.id, info.parentBlockId, info.colId);
     }
 
     function renderColumnProperties(colId) {
@@ -705,6 +709,89 @@ const App = (() => {
                         LayoutManager.updateBlock(blockId, { [field]: value });
                     }
                 });
+            }
+        });
+    }
+
+    function renderAnimationSettings(data) {
+        var animationType = data.animationType || '';
+        var animationDuration = data.animationDuration || 500;
+        var animationDelay = data.animationDelay || 0;
+
+        var options = [
+            { value: '', label: '无动画' },
+            { value: 'fade', label: '淡入 (Fade)' },
+            { value: 'slide-up', label: '从下滑入 (Slide Up)' },
+            { value: 'slide-down', label: '从上滑入 (Slide Down)' },
+            { value: 'slide-left', label: '从右滑入 (Slide Left)' },
+            { value: 'slide-right', label: '从左滑入 (Slide Right)' },
+            { value: 'zoom-in', label: '缩放进入 (Zoom In)' },
+            { value: 'bounce', label: '弹跳 (Bounce)' },
+            { value: 'flip', label: '翻转 (Flip)' }
+        ];
+
+        var optionsHtml = options.map(function(opt) {
+            return '<option value="' + opt.value + '" ' + (animationType == opt.value ? 'selected' : '') + '>' + opt.label + '</option>';
+        }).join('');
+
+        return '<div class="animation-settings" id="animation-settings">' +
+            '<div class="animation-settings-header" id="animation-toggle">' +
+                '<span class="title">✨ 动画设置</span>' +
+                '<span class="toggle-icon">▼</span>' +
+            '</div>' +
+            '<div class="animation-settings-body">' +
+                '<div class="form-group">' +
+                    '<label for="anim-type">动画类型</label>' +
+                    '<select id="anim-type" data-animation-field="animationType">' + optionsHtml + '</select>' +
+                '</div>' +
+                '<div class="form-row">' +
+                    '<div class="form-group">' +
+                        '<label for="anim-duration">持续时间(ms)</label>' +
+                        '<input type="number" id="anim-duration" data-animation-field="animationDuration" value="' + animationDuration + '" min="0" step="100">' +
+                    '</div>' +
+                    '<div class="form-group">' +
+                        '<label for="anim-delay">延迟时间(ms)</label>' +
+                        '<input type="number" id="anim-delay" data-animation-field="animationDelay" value="' + animationDelay + '" min="0" step="100">' +
+                    '</div>' +
+                '</div>' +
+                '<div class="animation-hint">' +
+                    '💡 预览时组件滚动到可视区域会触发动画。' +
+                    '<br>导出HTML时默认不包含动画（邮件客户端兼容性）。' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+    }
+
+    function bindAnimationSettingsEvents(container, blockId, parentBlockId, colId) {
+        var toggle = container.querySelector('#animation-toggle');
+        var settings = container.querySelector('#animation-settings');
+
+        if (toggle && settings) {
+            toggle.addEventListener('click', function() {
+                settings.classList.toggle('collapsed');
+            });
+        }
+
+        container.querySelectorAll('[data-animation-field]').forEach(function(input) {
+            var field = input.dataset.animationField;
+
+            var handler = function(e) {
+                var value = e.target.value;
+                if (input.type === 'number') {
+                    value = parseFloat(value) || 0;
+                }
+
+                if (parentBlockId && colId) {
+                    LayoutManager.updateColumnBlock(parentBlockId, colId, blockId, { [field]: value });
+                } else {
+                    LayoutManager.updateBlock(blockId, { [field]: value });
+                }
+            };
+
+            if (input.tagName === 'SELECT') {
+                input.addEventListener('change', handler);
+            } else {
+                input.addEventListener('input', handler);
             }
         });
     }
